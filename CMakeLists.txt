@@ -18,8 +18,10 @@ FetchContent_Declare(SFML
 FetchContent_MakeAvailable(SFML)
 
 add_executable(juego
-    src/main.cpp
+    "src/main.cpp"
+    "src/Player.cpp"
 )
+target_include_directories(juego PRIVATE include)
 target_compile_features(juego PRIVATE cxx_std_20)
 target_link_libraries(juego PRIVATE SFML::Graphics SFML::Audio)
 
