@@ -20,6 +20,8 @@ FetchContent_MakeAvailable(SFML)
 add_executable(juego
     "src/main.cpp"
     "src/Player.cpp"
+    "src/SceneManager.cpp"
+    "src/GameScene.cpp"
 )
 target_include_directories(juego PRIVATE include)
 target_compile_features(juego PRIVATE cxx_std_20)

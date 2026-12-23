@@ -2,7 +2,8 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include <optional>
-#include "Player.hpp"
+#include "SceneManager.hpp"
+#include "GameScene.hpp"
 
 int main()
 {
@@ -11,7 +12,8 @@ int main()
     window.setFramerateLimit(60);
 
 
-    Player player;
+    SceneManager scenes;
+    scenes.push(std::make_unique<GameScene>());
     sf::Clock clock;
 
 
@@ -21,6 +23,8 @@ int main()
         // En SFML 3, pollEvent devuelve un std::optional<sf::Event>
         while (const std::optional event = window.pollEvent())
         {
+            scenes.handleEvent(*event);
+
             if (event->is<sf::Event::Closed>())
             {
                 window.close();
@@ -35,13 +39,12 @@ int main()
             }
         }
 
-        
+        // # Calcular delta time
         const float dt = clock.restart().asSeconds();
-        player.update(dt);
-    
+        scenes.update(dt);
         
         window.clear(sf::Color(40, 60, 40));
-        player.draw(window);
+        scenes.draw(window);
         window.display();
     }
 
